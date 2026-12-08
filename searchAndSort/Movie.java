@@ -1,4 +1,4 @@
-public class Movie{
+public class Movie implements Comparable<Movie>{
    public static void main(String[] args) {
     Movie m1 = new Movie("Interstellar", "Sci-Fi", "97");
     Movie m2 = new Movie("Princess Diaries", "romcom", "90");
@@ -11,14 +11,14 @@ public class Movie{
     //Iterate through each index of the array
     Movie m;
     for(int i = 0; i < arr.length; i++){
-            int min = arr[i].getRating();
             int mIndex = i;
             m=arr[i];
             //Searching for smallest remaing value
             for(int j = i+1; j <arr.length; j++){
-                if(arr[j].getRating() < min){
-                    min = arr[j].getRating();
+                if(arr[j].compareTo(m)<0){
+                    // min = arr[j].getRating();
                     mIndex = j;
+                    m = arr[j];
                 }
             }
             
@@ -66,7 +66,18 @@ public int getRating(){
 
 
 
+
    }
+
+
+   public int compareTo(Movie other){
+
+    if(this.getRating() != other.getRating()){
+        return this.getRating() - other.getRating();
+
+    }else{
+        return (this.getName()).compareTo(other.getName());
+    }
     
 
 }
