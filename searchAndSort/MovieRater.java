@@ -27,18 +27,32 @@ public class MovieRater {
         System.out.println("5. Quit");
 
         choice = scanner.nextInt();
+        scanner.nextLine();
         
 
         if (choice == 1){
     System.out.println("Input a movie title: ");
     String title = scanner.nextLine().trim();
     System.out.println("Add a movie description: ");
-    String desc = scanner.nextLine.trim();
+    String desc = scanner.nextLine().trim();
     System.out.println("What would you rate the movie(1-100)?");
     int rating = scanner.nextInt();
+    scanner.nextLine();
+    
+    rating = scanner.nextInt();
+    scanner.nextLine(); 
+
     Movie newMovie = new Movie(title, desc, rating);
-    //somehow change the array
+
+    Movie[] updatedMovies = new Movie[movies.length + 1];
+    for (int i = 0; i < movies.length; i++) {
+        updatedMovies[i] = movies[i];
+    }
+    updatedMovies[updatedMovies.length - 1] = newMovie;
+    movies = updatedMovies;
+
     System.out.println("Added: " + newMovie);
+
 
         }else if(choice == 2){
         for(Movie temp: movies){
@@ -59,7 +73,7 @@ public class MovieRater {
         
     }
 
-   }
+}
 
 
 
