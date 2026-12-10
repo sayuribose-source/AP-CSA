@@ -19,7 +19,7 @@ public class MovieRater {
 
     int choice = 0;
     while (choice != 5){
-        System.out.println("What do you want to do?");
+        System.out.println("\nWhat do you want to do?");
         System.out.println("1. Add a movie");
         System.out.println("2. View all movies");
         System.out.println("3. Sort movies by rating");
@@ -31,7 +31,7 @@ public class MovieRater {
         
 
         if (choice == 1){
-    System.out.println("Input a movie title: ");
+    System.out.println("\nInput a movie title: ");
     String title = scanner.nextLine().trim();
     System.out.println("Add a movie description: ");
     String desc = scanner.nextLine().trim();
@@ -39,8 +39,8 @@ public class MovieRater {
     int rating = scanner.nextInt();
     scanner.nextLine();
     
-    rating = scanner.nextInt();
-    scanner.nextLine(); 
+    // rating = scanner.nextInt();
+    // scanner.nextLine(); 
 
     Movie newMovie = new Movie(title, desc, rating);
 
@@ -51,7 +51,7 @@ public class MovieRater {
     updatedMovies[updatedMovies.length - 1] = newMovie;
     movies = updatedMovies;
 
-    System.out.println("Added: " + newMovie);
+    System.out.println("\nAdded: " + newMovie);
 
 
         }else if(choice == 2){
@@ -64,11 +64,11 @@ public class MovieRater {
             System.out.println(temp.toString());
             }
         }else if(choice == 4){
-            System.out.println("Input title to search: ");
+            System.out.println("\nInput title to search: ");
             String searchTitle = scanner.nextLine().trim();
             printMovie(movies, searchTitle);
         }else if(choice == 5){
-            System.out.println("Bye");
+            System.out.println("\nBye");
         }
         
     }
@@ -101,7 +101,7 @@ public class MovieRater {
     public static void printMovie(Movie [] arr, String title){
         for(int i = 0; i<arr.length; i++){
             if(arr[i].getName().equals(title)){
-                System.out.println(title + arr[i].getDesc());
+                System.out.println(title + " is about " + arr[i].getDesc() + " and has a rating of " + arr[i].getRating());
                 return;
             }
         }

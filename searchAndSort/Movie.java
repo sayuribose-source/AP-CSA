@@ -35,6 +35,6 @@ public int getRating(){
     }
     }
     public String toString(){
-        return name + rating;
+        return (name + " is about " + desc + " and with a rating of " + rating);
     }
 }
